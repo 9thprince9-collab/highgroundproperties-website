@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book an Appointment | HighGround Properties</title>
+  <meta name="description" content="Request a property visit in Morong or contact HighGround Properties about the lot reservation process.">
+  <meta name="theme-color" content="#126346">
+  <link rel="icon" href="logo.png" type="image/png">
+  <!-- Pinned precompiled Tailwind CSS. Essential styles are also inline for offline viewing. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" media="print" onload="this.media='all'">
+  <style>
+
+    /* Brand styles and core layout fallback for a slow or unavailable CDN. */
+    :root { --ink: #102f43; --copy: #455a63; --green: #126346; --dark: #0b4b36; --leaf: #a6d47f; --border: #dae4df; --mist: #f4f8f5; --serif: Georgia,"Times New Roman",serif; }
+    *,*::before,*::after { box-sizing: border-box; border: 0 solid currentColor; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.6 "Segoe UI",Arial,sans-serif; -webkit-font-smoothing: antialiased; }
+    body:has(dialog[open]) { overflow: hidden; }
+    h1,h2,h3,p,ul,dl,dd,figure,blockquote,fieldset,legend { margin: 0; padding: 0; }
+    h1,h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.038em; line-height: 1.1; text-wrap: balance; }
+    h1 { font-size: clamp(2.65rem,4.3vw,4.35rem); }
+    h2 { font-size: clamp(2.05rem,3.2vw,3.15rem); }
+    h3 { font-size: 1.14rem; line-height: 1.4; font-weight: 650; }
+    p { color: var(--copy); }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img,svg,video { display: block; max-width: 100%; }
+    button,input { font: inherit; color: inherit; margin: 0; min-width: 0; background: none; padding: 0; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    a,button,input { transition: background .18s,color .18s,box-shadow .18s,border-color .18s; }
+    a:focus-visible,button:focus-visible,input:focus-visible,video:focus-visible { outline: 3px solid #eab644; outline-offset: 4px; }
+    [hidden] { display: none!important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .block { display: block; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-2 { gap: .5rem; }
+    .gap-3 { gap: .75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+    .gap-8 { gap: 2rem; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-white { color: #fff; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .bg-white { background: #fff; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .overflow-hidden { overflow: hidden; }
+    .object-cover { object-fit: cover; }
+    .mt-2 { margin-top: .5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mt-8 { margin-top: 2rem; }
+    .mt-10 { margin-top: 2.5rem; }
+    .mx-auto { margin-inline: auto; }
+    .font-semibold { font-weight: 600; }
+    .grid-cols-2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    @media(min-width:768px) {
+      .md\:grid-cols-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .md\:grid-cols-2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media(min-width:1024px) {
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    }
+    .sr-only,.skip:not(:focus) { position: absolute; clip: rect(0,0,0,0); width: 1px; height: 1px; padding: 0; overflow: hidden; white-space: nowrap; }
+    .skip:focus { position: fixed; top: .5rem; left: .5rem; z-index: 120; background: #fff; padding: .7rem; }
+    .wrap { width: min(86%,78rem); margin-inline: auto; }
+    .band { padding-block: clamp(3.75rem,6.2vw,6rem); }
+    .tint { background: var(--mist); }
+    .eyebrow { display: flex; align-items: center; gap: .8rem; text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; line-height: 1.5; font-weight: 700; color: var(--green); margin-bottom: 1rem; }
+    .eyebrow::before { content: ""; height: 2px; width: 2.1rem; background: #609c61; }
+    .lead { font-size: clamp(1.05rem,1.35vw,1.2rem); line-height: 1.65; margin-top: 1.25rem; max-width: 60ch; }
+    .icon { flex: none; width: 1.3em; height: 1.3em; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3.28rem; padding: .8rem 1.55rem; border-radius: .55rem; font-size: 1rem; line-height: 1.35; font-weight: 600; text-align: center; background: var(--green); border: 1px solid transparent; color: #fff; }
+    .btn:hover { background: var(--dark); }
+    .btn .icon { width: 1.22rem; height: 1.22rem; }
+    .btn.outline { color: var(--green); border-color: #93b5a6; background: transparent; }
+    .btn.outline:hover { background: #e5efe8; }
+    .textlink { font-weight: 600; color: var(--green); text-decoration: underline; text-decoration-color: #9ebdac; text-underline-offset: .36em; }
+    .textlink:hover { color: var(--dark); text-decoration-color: currentColor; }
+    .topbar { position: relative; z-index: 20; background: white; border-bottom: 1px solid #122e3d12; }
+    .navline { height: 5.4rem; gap: 1.5rem; }
+    .brand { display: inline-flex; align-items: center; gap: .72rem; flex-shrink: 0; }
+    .brand img { width: 3.45rem; height: 3.45rem; border-radius: 50%; }
+    .wordmark { font-family: "Segoe UI",Arial,sans-serif; font-weight: 750; font-size: 1.45rem; line-height: 1.1; letter-spacing: -.046em; display: block; color: #0c3d60; }
+    .wordmark small { font-size: .67rem; color: var(--green); font-weight: 700; letter-spacing: .31em; display: block; line-height: 1.2; margin: .25rem 0 0 .14rem; }
+    .navlinks { display: flex; align-items: center; gap: clamp(1.6rem,3.1vw,3.3rem); }
+    .navlinks a { display: block; position: relative; font-weight: 550; color: #263f4b; line-height: 1.4; padding: .86rem 0; }
+    .navlinks a:hover,.navlinks a[aria-current] { color: var(--green); }
+    .navlinks a[aria-current]::after { content: ""; position: absolute; bottom: .22rem; height: 2px; left: 0; right: 0; background: var(--green); }
+    .navline .btn { min-height: 2.95rem; padding: .72rem 1.22rem; font-size: .96rem; }
+    .navline .compact,.menu-toggle { display: none; }
+    .contact-list { display: grid; gap: .85rem; }
+    .contact-list a,.contact-list .contact-place { display: flex; align-items: center; gap: .8rem; font-size: .98rem; overflow-wrap: anywhere; }
+    .contact-list .icon { width: 1.2rem; height: 1.2rem; color: var(--green); }
+    .contact-list a:hover,.footlinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .footer { background: #0e2d3b; color: #fff; padding: 4.1rem 0 1.6rem; }
+    .foot-grid { grid-template-columns: 1.2fr .82fr 1.14fr; gap: 3rem; padding-bottom: 3.2rem; }
+    .footer .wordmark { color: white; }
+    .footer .wordmark small,.footer .icon { color: #afe1ac; }
+    .footer h2 { font: 650 1.07rem/1.5 "Segoe UI",Arial,sans-serif; letter-spacing: 0; margin: 0 0 1.1rem; }
+    .footer p,.footer a:not(.brand),.footer .contact-place { color: #dfebee; }
+    .footer .footlinks { gap: .42rem; }
+    .footer .footnote { color: #c1d2da; font-size: .875rem; border-top: 1px solid #ffffff30; padding: 1.4rem 4rem .5rem 0; }
+    .chat-launch { position: fixed; right: 1.75rem; bottom: 1.65rem; display: grid; place-items: center; z-index: 45; width: 3.9rem; height: 3.9rem; border-radius: 50%; color: white; background: var(--green); box-shadow: 0 5px 22px #0b352c38,0 0 0 2px #ffffffb0; }
+    .chat-launch:hover { background: var(--dark); }
+    .chat-launch .icon { width: 1.85rem; height: 1.85rem; }
+    .chat-launch[aria-expanded=false] .icon:last-child,.chat-launch[aria-expanded=true] .icon:first-child { display: none; }
+    .chat-box { position: fixed; bottom: 6.4rem; right: 1.75rem; z-index: 46; width: min(23rem,calc(100vw - 2rem)); background: white; border-radius: 1rem; box-shadow: 0 12px 55px #0921283d; max-height: calc(100dvh - 7.5rem); overflow: auto; overscroll-behavior: contain; border: 1px solid #d7e5dd; }
+    .chat-box header { background: var(--green); color: #fff; padding: 1rem 1.15rem; }
+    .chat-box h2 { font: 600 1.1rem/1.4 "Segoe UI",Arial,sans-serif; letter-spacing: 0; }
+    .chat-box header button { display: grid; place-items: center; height: 2.2rem; width: 2.2rem; }
+    .chat-inner { padding: 1.2rem; }
+    .bubble { background: var(--mist); padding: .8rem 1rem; border-radius: 0 .82rem .82rem .82rem; font-size: .97rem; color: #243e44; }
+    .chat-topics { display: flex; flex-wrap: wrap; gap: .5rem; margin: .95rem 0; }
+    .chat-topics button { font-weight: 600; color: var(--green); font-size: .9rem; min-height: 2.5rem; border: 1px solid #a9cbb9; border-radius: 2rem; padding: .42rem .88rem; }
+    .chat-topics button:hover,.chat-topics [aria-pressed=true] { background: #e5f2e9; }
+    .chat-box .contact-list { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1rem; }
+    .chat-box .contact-list a { font-size: .9rem; }
+    .chat-box .btn { min-height: 2.8rem; font-size: .95rem; margin-top: 1.1rem; }
+    @media(max-width:1120px) {
+      .wrap { width: 90%; }
+      .navlinks { gap: 1.45rem; }
+      .foot-grid { grid-template-columns: 1fr .7fr 1.2fr; gap: 1.7rem; }
+    }
+    @media(max-width:940px) {
+      .navline { height: 4.75rem; gap: 1rem; }
+      .brand img { width: 3rem; height: 3rem; }
+      .wordmark { font-size: 1.28rem; }
+      .wordmark small { font-size: .58rem; }
+      .navline .btn { margin-left: auto; }
+      .menu-toggle { display: grid; place-items: center; min-width: 2.65rem; height: 2.8rem; }
+      .menu-toggle .icon { width: 1.65rem; height: 1.65rem; }
+      .menu-toggle[aria-expanded=false] .icon:last-child,.menu-toggle[aria-expanded=true] .icon:first-child { display: none; }
+      .navlinks { display: none; position: absolute; top: 100%; left: 0; right: 0; box-shadow: 0 18px 25px #102f431a; background: white; padding: .2rem 5% 1rem; border-top: 1px solid var(--border); }
+      .navlinks.is-open { display: block; }
+      .navlinks a { padding: 1rem 0; }
+      .navlinks a[aria-current]::after { display: none; }
+      .navlinks a+a { border-top: 1px solid var(--border); }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+      .foot-grid>div:first-child { grid-column: 1/-1; }
+    }
+    @media(max-width:680px) {
+      .wrap { width: 89%; }
+      .navline { height: 4.4rem; gap: .55rem; }
+      .navline .btn { padding: .65rem .88rem; font-size: .89rem; min-height: 2.65rem; }
+      .brand { gap: .5rem; }
+      .navline .btn .icon,.navline .full { display: none; }
+      .navline .compact { display: inline; }
+      .navline .wordmark { font-size: 1.1rem; }
+      .navline .wordmark small { font-size: .5rem; margin-top: .2rem; }
+      .navline .brand img { width: 2.63rem; height: 2.63rem; }
+      .menu-toggle { margin-right: -.5rem; }
+      .foot-grid { grid-template-columns: 1fr; gap: 2.1rem; }
+      .footer { padding-top: 3rem; }
+      .footer .footnote { font-size: .82rem; }
+      .chat-launch { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); width: 3.4rem; height: 3.4rem; }
+      .chat-box { right: 1rem; bottom: calc(5.15rem + env(safe-area-inset-bottom)); max-height: calc(100dvh - 6rem - env(safe-area-inset-bottom)); }
+      .eyebrow { font-size: .77rem; }
+      .btn { padding-inline: 1.18rem; }
+      .band { padding-block: 3.45rem; }
+    }
+    @media(max-width:355px) {
+      .navline .brand img { width: 2.25rem; height: 2.25rem; }
+      .navline .wordmark { font-size: 1rem; }
+      .navline .wordmark small { font-size: .44rem; }
+      .navline .btn { font-size: .82rem; padding-inline: .56rem; }
+    }
+
+    /* Keep long contact details and field labels within narrow viewports. */
+    .footer .foot-grid>*,.booking>*,.form-fields>* { min-width: 0; }
+    @media(max-width:380px) {
+      .contact-list a { font-size: .88rem; }
+    }
+    .booking { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(2.5rem,6vw,6.5rem); align-items: start; }
+    .booking h1 { max-width: 14ch; }
+    .booking .contact-list { margin-top: 1.1rem; }
+    .booking address { font-style: normal; padding-top: 1.4rem; margin-top: 1.75rem; border-top: 1px solid #cadbd2; }
+    .booking address h2 { font-size: 1.7rem; }
+    .booking figure { border-radius: .8rem; position: relative; margin-top: 2rem; overflow: hidden; }
+    .booking figure img { width: 100%; height: 11.25rem; object-fit: cover; object-position: 68% 50%; }
+    .booking figcaption { position: absolute; bottom: 0; width: 100%; padding: 1.7rem 1rem .7rem; font-size: .82rem; color: white; background: linear-gradient(transparent,#0c2629c4); }
+    .form-surface { padding: clamp(1.5rem,3vw,3rem); background: white; border-radius: 1.1rem; border: 1px solid #dce5e0; box-shadow: 0 10px 38px #142f2910; }
+    .form-surface h2 { font-size: clamp(1.8rem,2.6vw,2.5rem); margin-bottom: 1.6rem; }
+    .field { display: grid; gap: .45rem; min-width: 0; }
+    label { font-size: .97rem; font-weight: 600; }
+    input { width: 100%; max-width: 100%; display: block; padding: .75rem .95rem; border: 1px solid #bdcec7; border-radius: .5rem; line-height: 1.44; min-height: 3.1rem; background: #fff; color: var(--ink); }
+    input:focus { outline: 3px solid #d5ebd9; border-color: var(--green); }
+    input::placeholder { color: #6b7b81; opacity: 1; }
+    .form-fields { gap: 1.16rem; }
+    .small { font-size: .9rem; color: #52656d; line-height: 1.58; }
+    .message { background: var(--mist); padding: 1rem 1.2rem; border-left: 3px solid var(--green); border-radius: .2rem; color: var(--ink); }
+    .message[data-state=error] { background: #fff4e8; border-color: #ad6320; }
+    .message a { text-decoration: underline; font-weight: 600; }
+    @media(max-width:990px) {
+      .booking { grid-template-columns: 1fr 1.3fr; gap: 2rem; }
+      .booking .contact-list a { font-size: .91rem; }
+      .booking .date-row { grid-template-columns: 1fr; }
+    }
+    @media(max-width:830px) {
+      .booking { grid-template-columns: 1fr; gap: 1.8rem; }
+      .booking>div { display: contents; }
+      .booking .info-summary { order: 0; }
+      .form-surface { order: 1; }
+      .booking address { order: 2; margin: 0; }
+      .booking figure { order: 3; margin: 0; }
+      .booking h1 { max-width: 20ch; }
+      .booking .date-row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media(max-width:525px) {
+      .booking .date-row { grid-template-columns: 1fr; }
+      .form-surface { padding: 1.3rem 1.1rem; }
+      .booking { width: 91%; }
+    }
+    .preview-note { padding: .8rem 1rem; margin-bottom: 1.25rem; background: var(--mist); border-radius: .5rem; }
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior: auto; }
+      *,*::before,*::after { transition: none!important; animation: none!important; }
+    }
+  </style>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="topbar">
+    <nav class="wrap navline flex items-center justify-between" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="HighGround Properties home">
+          <img src="logo.png" width="55" height="55" alt="">
+          <span class="wordmark">HighGround<small>PROPERTIES</small></span>
+        </a>
+      <div class="navlinks" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+      <a class="btn" href="booking.html" aria-current="page"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg><span class="full">Book an Appointment</span><span class="compact">Book a Visit</span></a>
+      <button type="button" class="menu-toggle" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav-links"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </nav>
+    <noscript><style>
+    @media(max-width:940px) {
+      .menu-toggle { display: none; }
+      .navlinks { position: static; display: flex; flex-wrap: wrap; order: 3; padding: 0 0 1rem; justify-content: space-between; gap: .75rem; width: 100%; box-shadow: none; }
+      .navlinks a+a { border: 0; }
+      .navline { padding-top: 1rem; flex-wrap: wrap; height: auto; }
+      .navlinks a { padding: .55rem 0; }
+    }
+  </style></noscript>
+  </header>
+
+  <main id="main">
+    <div class="tint band">
+      <div class="wrap booking">
+        <div>
+          <div class="info-summary">
+            <p class="eyebrow">Book an appointment</p>
+            <h1>Plan your visit to Morong</h1>
+            <p class="lead">Choose a time to walk the property or discuss reserving a lot. Our team will contact you to confirm availability.</p>
+          </div>
+          <address>
+            <h2>Contact Us</h2>
+            <div class="contact-list">
+          <a href="tel:+639603535885"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>+63 9603535885</a>
+          <a href="mailto:contact@highgrounproperties.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>contact@highgrounproperties.com</a>
+          <a href="https://www.facebook.com/HighGroundProperties" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.55 9.89V14.9h-2.5V12h2.5V9.8c0-2.52 1.5-3.92 3.79-3.92 1.1 0 2.25.2 2.25.2v2.48h-1.27c-1.24 0-1.64.77-1.64 1.57V12h2.8l-.45 2.9h-2.35v6.99A10 10 0 0 0 22 12Z"/></svg>HighGround Properties<span class="sr-only"> on Facebook (new tab)</span></a>
+          <span class="contact-place"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maybancal, Morong, Rizal</span>
+        </div>
+          </address>
+          <!-- IMAGE PLACEHOLDER: change both road images to a photo of the access route. -->
+          <figure>
+            <img class="" src="assets/road.webp" srcset="assets/road-sm.webp 850w, assets/road.webp 1254w" sizes="100vw" alt="Illustration of a country lane in the foothills" fetchpriority="high" decoding="async">
+            <figcaption>Illustrative image</figcaption>
+          </figure>
+        </div>
+        <section class="form-surface" id="appointment" aria-labelledby="form-title">
+          <h2 id="form-title">Request an appointment</h2>
+          <p class="preview-note small" id="preview-notice" hidden>Online booking is in preview. Please <a href="tel:+639603535885" class="textlink">call us</a> to schedule a visit.</p>
+          <!-- N8N: replace the placeholder below with your public HTTPS production POST webhook URL. -->
+          <form id="booking-form" action="YOUR_N8N_WEBHOOK_URL" method="post" class="form-fields grid" aria-describedby="time-note">
+            <input type="hidden" name="timezone" value="Asia/Manila">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Juan Dela Cruz">
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="25" placeholder="+63 912 345 6789">
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="juan@example.com">
+            </div>
+            <div class="date-row grid grid-cols-2 gap-4">
+              <div class="field">
+                <label for="date">Preferred date</label>
+                <input id="date" name="date" type="date" required aria-describedby="time-note">
+              </div>
+              <div class="field">
+                <label for="time">Preferred time</label>
+                <input id="time" name="time" type="time" required aria-describedby="time-note">
+              </div>
+            </div>
+            <p class="small" id="time-note">All appointments use Philippine time (UTC+8). A request does not reserve a lot or confirm a visit.</p>
+            <button type="submit" class="btn w-full" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg><span>Request Appointment</span></button>
+            <p class="small">By submitting, you agree that HighGround Properties may use these details to contact you about your request.</p>
+            <div role="status" aria-live="polite" aria-atomic="true"><p id="form-status" class="message" tabindex="-1" hidden></p></div>
+            <noscript>Please enable JavaScript or <a class="textlink" href="tel:+639603535885">call us to request a visit</a>.</noscript>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" id="contact" tabindex="-1">
+    <div class="wrap">
+      <div class="foot-grid grid">
+        <div><a class="brand" href="index.html" aria-label="HighGround Properties home">
+          <img src="logo.png" width="55" height="55" alt="">
+          <span class="wordmark">HighGround<small>PROPERTIES</small></span>
+        </a>
+          <p class="mt-4">Residential farm lots in<br>Maybancal, Morong, Rizal.</p>
+        </div>
+        <nav aria-label="Footer">
+          <h2>Explore</h2>
+          <div class="footlinks flex flex-col items-start">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="pricing.html">Pricing &amp; Information</a>
+            <a href="booking.html">Book an Appointment</a>
+          </div>
+        </nav>
+        <div>
+          <h2>Contact Us</h2>
+          <div class="contact-list">
+          <a href="tel:+639603535885"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>+63 9603535885</a>
+          <a href="mailto:contact@highgrounproperties.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>contact@highgrounproperties.com</a>
+          <a href="https://www.facebook.com/HighGroundProperties" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.55 9.89V14.9h-2.5V12h2.5V9.8c0-2.52 1.5-3.92 3.79-3.92 1.1 0 2.25.2 2.25.2v2.48h-1.27c-1.24 0-1.64.77-1.64 1.57V12h2.8l-.45 2.9h-2.35v6.99A10 10 0 0 0 22 12Z"/></svg>HighGround Properties<span class="sr-only"> on Facebook (new tab)</span></a>
+          
+        </div>
+          <!-- SOCIAL PLACEHOLDERS: add verified Instagram and YouTube links here when available. -->
+        </div>
+      </div>
+      <p class="footnote">&copy; <span data-year>2026</span> HighGround Properties. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- Local support widget. No third-party tracking or chat backend. -->
+  <button class="chat-launch" type="button" aria-label="Open support chat" aria-controls="chat-box" aria-expanded="false" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <aside id="chat-box" class="chat-box" hidden aria-labelledby="chat-title">
+    <header class="flex items-center justify-between">
+      <h2 id="chat-title">HighGround Properties</h2>
+      <button type="button" aria-label="Close chat" id="close-chat"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </header>
+    <div class="chat-inner">
+      <p class="bubble">Hi! What would you like to know about our lots in Morong?</p>
+      <div class="chat-topics" role="group" aria-label="Frequently asked questions">
+        <button type="button" data-topic="price" aria-pressed="false">Monthly payments</button>
+        <button type="button" data-topic="location" aria-pressed="false">Location</button>
+        <button type="button" data-topic="visit" aria-pressed="false">Site visits</button>
+      </div>
+      <div aria-live="polite"><p class="bubble" id="chat-answer" hidden></p></div>
+      <a href="booking.html#appointment" class="btn w-full">Request a visit</a>
+      <p class="mt-4">Speak with our team</p>
+      <div class="contact-list">
+          <a href="tel:+639603535885"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>+63 9603535885</a>
+          <a href="mailto:contact@highgrounproperties.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>contact@highgrounproperties.com</a>
+          <a href="https://www.facebook.com/HighGroundProperties" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.55 9.89V14.9h-2.5V12h2.5V9.8c0-2.52 1.5-3.92 3.79-3.92 1.1 0 2.25.2 2.25.2v2.48h-1.27c-1.24 0-1.64.77-1.64 1.57V12h2.8l-.45 2.9h-2.35v6.99A10 10 0 0 0 22 12Z"/></svg>HighGround Properties<span class="sr-only"> on Facebook (new tab)</span></a>
+          
+        </div>
+    </div>
+  </aside>
+</body>
+</html>
