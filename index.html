@@ -344,9 +344,9 @@
   <main id="main">
     <section id="hero" class="hero relative overflow-hidden text-white" aria-labelledby="home-heading" aria-roledescription="carousel">
       <!-- IMAGE PLACEHOLDERS: replace both sizes of each landscape in assets/. -->
-      <img class="hero-scene absolute inset-0 w-full h-full object-cover shown" src="assets/meadow.webp" srcset="assets/meadow-sm.webp 850w, assets/meadow.webp 1942w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
-      <img class="hero-scene absolute inset-0 w-full h-full object-cover" src="assets/road.webp" srcset="assets/road-sm.webp 850w, assets/road.webp 1254w" sizes="100vw" alt="" loading="lazy" decoding="async">
-      <img class="hero-scene absolute inset-0 w-full h-full object-cover" src="assets/aerial.webp" srcset="assets/aerial-sm.webp 850w, assets/aerial.webp 1254w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <img class="hero-scene absolute inset-0 w-full h-full object-cover shown" src="asset/meadow.webp" srcset="asset/meadow-sm.webp 850w, asset/meadow.webp 1942w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
+      <img class="hero-scene absolute inset-0 w-full h-full object-cover" src="asset/road.webp" srcset="asset/road-sm.webp 850w, asset/road.webp 1254w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <img class="hero-scene absolute inset-0 w-full h-full object-cover" src="asset/aerial.webp" srcset="asset/aerial-sm.webp 850w, asset/aerial.webp 1254w" sizes="100vw" alt="" loading="lazy" decoding="async">
       <div class="wrap hero-text">
         <p class="location"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maybancal, Morong, Rizal</p>
         <h1 id="home-heading">A place to put<br><em>down roots.</em></h1>
@@ -390,17 +390,17 @@
         </div>
         <!-- MEDIA PLACEHOLDERS: the first tile and the player share the same sample WebM file. -->
         <div class="gallery-grid mt-8">
-          <a class="tile" href="assets/overview.webm" data-type="video" data-title="Property overview">
-            <img class="" src="assets/aerial.webp" srcset="assets/aerial-sm.webp 850w, assets/aerial.webp 1254w" sizes="100vw" alt="Aerial illustration of open fields and palm trees" loading="lazy" decoding="async">
+          <a class="tile" href="asset/overview.webm" data-type="video" data-title="Property overview">
+            <img class="" src="asset/aerial.webp" srcset="asset/aerial-sm.webp 850w, asset/aerial.webp 1254w" sizes="100vw" alt="Aerial illustration of open fields and palm trees" loading="lazy" decoding="async">
             <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
             <span class="tile-label">Play property overview<span>0:12</span></span>
           </a>
-          <a class="tile" href="assets/road.webp" data-type="image" data-title="Road access">
-            <img class="" src="assets/road.webp" srcset="assets/road-sm.webp 850w, assets/road.webp 1254w" sizes="100vw" alt="Illustration of a cemented road alongside a green field" loading="lazy" decoding="async">
+          <a class="tile" href="asset/road.webp" data-type="image" data-title="Road access">
+            <img class="" src="asset/road.webp" srcset="asset/road-sm.webp 850w, asset/road.webp 1254w" sizes="100vw" alt="Illustration of a cemented road alongside a green field" loading="lazy" decoding="async">
             <span class="tile-label">Road access<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/></svg></span>
           </a>
-          <a class="tile" href="assets/meadow.webp" data-type="image" data-title="Open farmland">
-            <img class="" src="assets/meadow.webp" srcset="assets/meadow-sm.webp 850w, assets/meadow.webp 1942w" sizes="100vw" alt="Illustration of open farmland beneath the mountains at sunrise" loading="lazy" decoding="async">
+          <a class="tile" href="asset/meadow.webp" data-type="image" data-title="Open farmland">
+            <img class="" src="asset/meadow.webp" srcset="asset/meadow-sm.webp 850w, asset/meadow.webp 1942w" sizes="100vw" alt="Illustration of open farmland beneath the mountains at sunrise" loading="lazy" decoding="async">
             <span class="tile-label">Open farmland<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/></svg></span>
           </a>
         </div>
@@ -412,7 +412,7 @@
           <button type="button" class="round" data-close aria-label="Close viewer" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         </div>
         <img id="large-photo" alt="" hidden>
-        <video controls playsinline preload="none" poster="assets/aerial.webp" aria-label="Illustrative property overview, silent with on-screen text" aria-describedby="video-description" hidden></video>
+        <video controls playsinline preload="none" src="asset/video.mp4" poster="asset/aerial.webp" aria-label="Illustrative property overview, silent with on-screen text" aria-describedby="video-description" hidden></video>
         <p id="video-description" class="sr-only">Residential farm lots in Maybancal, Morong, Rizal. Cemented road access, approximately 7 minutes from the highway. Lots from 100 sqm starting at ₱4,000 per sqm, depending on lot location.</p>
         <div class="viewer-row flex items-center justify-between gap-4">
           <button type="button" class="round" data-step="-1" aria-label="Previous item"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -446,7 +446,7 @@
     </section>
 
     <section class="visit text-white" aria-labelledby="visit-title">
-      <img class="" src="assets/road.webp" srcset="assets/road-sm.webp 850w, assets/road.webp 1254w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <img class="" src="asset/road.webp" srcset="asset/road-sm.webp 850w, asset/road.webp 1254w" sizes="100vw" alt="" loading="lazy" decoding="async">
       <div class="wrap flex flex-wrap items-center justify-between">
         <div><h2 id="visit-title">See the land for yourself</h2>
         <p>Walk the lots, explore the access road and ask about payment options.</p></div>
